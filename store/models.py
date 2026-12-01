@@ -8,6 +8,11 @@ from django.contrib.auth.models import User
 # category é 1 categoria para muitas receitas
 # Essa category é uma chave estrangeira
 # Esse on_delete é para quando apagar a categoria apagar as receitas da categoria
+
+"""
+Quando fazer alguma modificação nos campos dos dois models que são duas tabelas do banco de dados
+e elas possuem relação
+"""
 class Category(models.Model):
     name = models.CharField (max_length=50)
 
@@ -21,6 +26,6 @@ class store(models.Model):
     category = models.ForeignKey(
         Category, on_delete=models.SET_NULL, null=True)
 
-    auth = models.ForeignKey(
+    author = models.ForeignKey(
         User, on_delete=models.SET_NULL, null=True
     )
