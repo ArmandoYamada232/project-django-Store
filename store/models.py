@@ -1,25 +1,25 @@
 from django.db import models
-# O user importado aqui é uma tabela no banco de dados
 from django.contrib.auth.models import User
+# O user importado aqui é uma tabela no banco de dados
 
-# Criar classe -> dar um nome para o classe(model) -> classe tem que herdar de models.Model
-# criar o campo(colunas que são como atributos de classe) = models.variavel semelhante ao mysql(parametro: charfiel etc..)
+"""3 tabelas distintas no DB
 
-# category é 1 categoria para muitas receitas
-# Essa category é uma chave estrangeira
-# Esse on_delete é para quando apagar a categoria apagar as receitas da categoria
+category - atributo -> name
+store - atributo -> title, store_name_slug, price,cover
+author - 
 
-"""
-Quando fazer alguma modificação nos campos dos dois models que são duas tabelas do banco de dados
-e elas possuem relação
-"""
+author não foi necessário criar uma classe para ele porque eu estou utilizndo 
+usuário importado de django.contrib.auth.models import User"""
+
+# classe categoria que é relacionada com a classe store e tem chave estrangeira na store
 class Category(models.Model):
     name = models.CharField (max_length=50)
 
+    # metodo de exibição para exibir o nome da categoria
     def __str__(self):
         return self.name
     
-
+# author é relacionado na tabela store como chave estrangeira
 class store(models.Model):
     title = models.CharField(max_length=50)
     store_name = models.CharField(max_length=20)
@@ -33,3 +33,8 @@ class store(models.Model):
     author = models.ForeignKey(
         User, on_delete=models.SET_NULL, null=True
     )
+
+    # metodo de exibição para exibir o titulo do produto
+    def __str__(self):
+        return self.title
+    
