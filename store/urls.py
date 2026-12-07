@@ -18,9 +18,10 @@ pode criar app_names também que é outra forma de criar urls dinâmicos
 
 vai ficar store_app_name:store
 """
-app_name = 'store_app_name'
+app_name = 'store'
 
 urlpatterns = [
     path('', views.home, name='home'),
     path('store/<int:id>/', views.store, name='store'),
+    path('store/category/<int:category_id>/', views.category, name='category')
 ]

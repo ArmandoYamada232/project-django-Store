@@ -43,7 +43,7 @@ class Store(models.Model):
     store_name = models.CharField(max_length=20, blank=False)
     slug = models.SlugField()
     price = models.FloatField(blank=False)
-    cover = models.ImageField(upload_to = 'store/covers/%Y/%M/%d/', blank=True, default='')
+    cover = models.ImageField(upload_to = 'store/covers/%Y/%M/%d/', blank = False, default='')
     is_published = models.BooleanField(default=False)
     category = models.ForeignKey(
         Category, on_delete=models.SET_NULL, null=True)

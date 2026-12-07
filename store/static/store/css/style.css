@@ -207,26 +207,20 @@ h6 {
     color: var(--color-gray-4);
 }
 
-.shop-store-item {
-    margin-right: 1rem;
-}
-
-.icone-store {
-    margin-right: 1rem;
-}
 
 .shop-preco {
     padding: var(--spacing-gutter-minimun);
     padding-top: calc(var(--spacing-gutter-minimun)/2);
 }
 
-.shop-store a {
+.shop-store-item a{
     text-decoration: none;
-    color: var(--color-gray-7);
+    color: var(--color-gray-6);
     transition: all 300ms ease-in-out;
+    font-family:'Roboto Slab';
 }
 
-.shop-store a:hover {
+.shop-store-item a:hover {
     color: var(--color-primary-dark);
 }
 
