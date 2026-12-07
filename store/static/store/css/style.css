@@ -202,16 +202,16 @@ h6 {
 }
 
 /*Esse padding 0 na frente é porque ele não tem padding em cima nem embaixo só nos lados*/
-.shop-author {
+.shop-store {
     padding: 0 var(--spacing-gutter-minimun);
     color: var(--color-gray-4);
 }
 
-.shop-author-item {
+.shop-store-item {
     margin-right: 1rem;
 }
 
-.icone-author {
+.icone-store {
     margin-right: 1rem;
 }
 
@@ -220,13 +220,13 @@ h6 {
     padding-top: calc(var(--spacing-gutter-minimun)/2);
 }
 
-.shop-author a {
+.shop-store a {
     text-decoration: none;
     color: var(--color-gray-7);
     transition: all 300ms ease-in-out;
 }
 
-.shop-author a:hover {
+.shop-store a:hover {
     color: var(--color-primary-dark);
 }
 

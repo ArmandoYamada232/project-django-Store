@@ -20,12 +20,30 @@ class Category(models.Model):
         return self.name
     
 # author é relacionado na tabela store como chave estrangeira
-class store(models.Model):
-    title = models.CharField(max_length=50)
-    store_name = models.CharField(max_length=20)
+
+# blank True permite que o campo possa ser deixado vazio
+# blank False exige que o campo seja marcado
+"""
+cor = models.TextChoices('green', 'blue')
+cor_select = models.CharField(max_length=10,choices=cor)
+"""
+
+""" Não é necessário expecificar chave primaria porque o django adiciona automaticamente
+se quiser fazer manualmente pode com paramêtro no 
+campo: id = models.IntField(primary_key = True)
+
+Campo deve ser único na tabela
+
+id = models.BigIntegerField(primary_key=True) """
+
+# Esse verbose_name = "titulo" dentro dos parametros de title serve como detalhe do campo
+# Não utilizar letra maiúsculas no verbose name
+class Store(models.Model):
+    title = models.CharField(verbose_name="titulo" ,max_length=50, blank=False)
+    store_name = models.CharField(max_length=20, blank=False)
     slug = models.SlugField()
-    price = models.FloatField()
-    cover = models.ImageField(upload_to = 'store/covers/%Y/%M/%d/')
+    price = models.FloatField(blank=False)
+    cover = models.ImageField(upload_to = 'store/covers/%Y/%M/%d/', blank=True, default='')
     is_published = models.BooleanField(default=False)
     category = models.ForeignKey(
         Category, on_delete=models.SET_NULL, null=True)

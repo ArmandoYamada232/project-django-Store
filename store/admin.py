@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, store
+from .models import Category, Store
 
 # Register your models here.
 
@@ -14,7 +14,7 @@ CategoryAdmin vem da classe criada no models admin"""
 class CategoryAdmin(admin.ModelAdmin):
     pass
 
-@admin.register(store)
+@admin.register(Store)
 class StoreAdmin(admin.ModelAdmin):
     pass
 
