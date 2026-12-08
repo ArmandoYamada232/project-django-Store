@@ -23,5 +23,6 @@ app_name = 'store'
 urlpatterns = [
     path('', views.home, name='home'),
     path('store/<int:id>/', views.store, name='store'),
-    path('store/category/<int:category_id>/', views.category, name='category')
+    path('store/category/<int:category_id>/', views.category, name='category'),
+    path('store/category-general/', views.category_general, name='category_general')
 ]

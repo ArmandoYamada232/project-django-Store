@@ -1,0 +1,12 @@
+{% extends "global/base.html" %}
+
+{% block title %} all categories | {% endblock title %}
+
+{% comment "A variável shop está disponivel dentro de shop html" %}{% endcomment %}
+{% block content %}
+<div class="main-content main-content-list container">
+    {% for store in stores %}
+        {% include "store/partials/shop.html" %}
+    {% endfor %}
+</div>
+{% endblock content %}
